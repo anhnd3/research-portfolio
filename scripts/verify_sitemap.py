@@ -125,6 +125,10 @@ assert (SITE/"llms.txt").is_file(), "llms.txt missing"
 # Signal publication: preserve interactive HTML, figure resources and discovery metadata.
 signal_page=SITE/"articles/cross-service-signal/index.html"
 signal_text=signal_page.read_text(encoding="utf-8")
+# Signal must use the same portfolio masthead, hero, typography and reading rail.
+assert all(token in signal_text for token in ('class="site-header"', 'class="hero"', 'class="layout reading-layout"', 'class="site-footer"', 'class="back-to-top"', '--paper:#f5f2e9', '--dark:#15221d', 'DM Serif Display')), "Signal portfolio design contract missing"
+assert len(re.findall(r'<figure\b',signal_text))==13, "Signal figures lost"
+assert all(f'data-anim="{name}"' in signal_text for name in ('landmark','bootstrap','calendar','sources','tokens')), "Signal animation markup lost"
 assert (SITE/"assets/research-signal-og.png").stat().st_size>10000
 signal_head=signal_text.split("</head>",1)[0]
 assert SIGNAL in signal_head and 'rel="canonical"' in signal_head
