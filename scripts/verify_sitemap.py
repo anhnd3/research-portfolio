@@ -138,6 +138,15 @@ signal_data=json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?
 assert signal_data["author"]["@id"]==PERSON and signal_data["author"]["name"]=="Aiden"
 assert signal_data["datePublished"]=="2026-12-06" and signal_data["dateModified"]>=signal_data["datePublished"]
 assert signal_data["url"]==SIGNAL and signal_data["position"]==1
+assert signal_data["version"]=="1.1" and "This v1.1 publication" in signal_text and "Published v1.1" in signal_text
+assert "This v1.0 publication" not in signal_text and "Core results v1.0" in signal_text
+assert signal_text.count('aria-label="Contents"')==1, "Duplicated Signal contents"
+assert 'id="research-run-cost"' in signal_text and 'id="scores-to-recommendations"' in signal_text
+assert "docs/pipeline/m1c_report.md" in signal_text and "docs/articles/01-signal/article.md#7-reproducibility" in signal_text
+assert "XGBoost comparison run for X5" in signal_text and "not a revenue or conversion uplift" in signal_text
+assert len(re.findall(r'<li id="ref-\d+"',signal_text))==39 and ">[link]<" not in signal_text
+assert "Liakhnovich, K., Nikiforova, A., Matveev, N." in signal_text
+assert "10.1016/S0169-2070(00)00065-0" in signal_text and "10.1016/S0893-6080(05)80023-1" in signal_text
 assert "src/csr/modules/adoption" in signal_text and "src/csr/modules/replication" in signal_text
 assert len(re.findall(r'<svg\b',signal_text))>=2 and 'type="range"' in signal_text
 assert all(word in signal_text for word in ("Pause","Replay","Shuffle","10.5%","40.1%"))
