@@ -11,6 +11,9 @@ project:
     - articles/vision-transformers-facial-expression-recognition/index.html
     - articles/gdem-graph-distillation-reproduction/index.html
     - articles/verified-counterfactual-explanations-ufce-ff/index.html
+    - articles/cross-service-signal/index.html
+    - articles/cross-service-signal/figures/
+    - assets/research-signal-og.png
     - assets/research-reranking-og.png
     - assets/research-gdem-og.png
     - assets/research-ufce-og.png
@@ -24,7 +27,7 @@ website:
   site-url: "https://anhnd3.github.io/research-portfolio/"
   image: assets/research-reranking-og.png
   image-alt: "Aiden research portfolio"
-  description: "Research on compact AI reranking, computer vision and explainable AI, with empirical comparisons and documented limitations."
+  description: "Research on recommender systems, compact AI reranking, computer vision and explainable AI, with empirical comparisons and documented limitations."
   navbar:
     title: "Aiden"
     background: "#15221d"

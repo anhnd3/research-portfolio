@@ -12,6 +12,7 @@ ARTICLE=BASE+"articles/compact-domain-reranking/"
 VIT=BASE+"articles/vision-transformers-facial-expression-recognition/"
 GDEM=BASE+"articles/gdem-graph-distillation-reproduction/"
 UFCE=BASE+"articles/verified-counterfactual-explanations-ufce-ff/"
+SIGNAL=BASE+"articles/cross-service-signal/"
 NS="http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("",NS)
 def tag(name): return f"{{{NS}}}{name}"
@@ -101,12 +102,12 @@ assert ufce_data.get("datePublished")=="2026-11-23", "Do not backdate publicatio
 assert ufce_data.get("dateModified")=="2026-11-23", "UFCE modified date missing"
 
 home_text=(SITE/"index.html").read_text(encoding="utf-8")
-assert "04 PUBLISHED STUDIES" in home_text and all(v in home_text for v in (VIT,GDEM,UFCE)), "Homepage publication index is stale"
+assert "05 PUBLISHED STUDIES" in home_text and all(v in home_text for v in (SIGNAL,VIT,GDEM,UFCE)), "Homepage publication index is stale"
 assert '<h3 id="research-year-2026">2026</h3>' in home_text and '<h3 id="research-year-2025">2025</h3>' in home_text, "Research year groups missing"
 assert home_text.index('id="research-year-2026"') < home_text.index('id="research-year-2025"'), "Research years must be newest first"
-assert home_text.index(f'class="publication-entry" href="{ARTICLE}"') < home_text.index(f'class="publication-entry" href="{UFCE}"') < home_text.index(f'class="publication-entry" href="{GDEM}"') < home_text.index(f'class="publication-entry" href="{VIT}"'), "Research chronology is not reverse-ordered"
+assert home_text.index(f'class="publication-entry" href="{SIGNAL}"') < home_text.index(f'class="publication-entry" href="{ARTICLE}"') < home_text.index(f'class="publication-entry" href="{UFCE}"') < home_text.index(f'class="publication-entry" href="{GDEM}"') < home_text.index(f'class="publication-entry" href="{VIT}"'), "Research chronology is not reverse-ordered"
 home_schema_match=re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>',home_text)
-assert home_schema_match and [i["url"] for i in next(n for n in json.loads(home_schema_match.group(1))["@graph"] if n["@type"]=="CollectionPage")["mainEntity"]["itemListElement"]]==[ARTICLE,UFCE,GDEM,VIT], "Homepage structured data order differs from display"
+assert home_schema_match and [i["url"] for i in next(n for n in json.loads(home_schema_match.group(1))["@graph"] if n["@type"]=="CollectionPage")["mainEntity"]["itemListElement"]]==[SIGNAL,ARTICLE,UFCE,GDEM,VIT], "Homepage structured data order differs from display"
 assert f'href="{BASE}" rel="canonical"' in home_text, "Homepage canonical missing"
 assert '<script type="application/ld+json">' in home_text, "Homepage JSON-LD missing"
 
@@ -120,6 +121,25 @@ for label,schema in (("reranking",data),("ViT",vit_data),("GDEM",gdem_data),("UF
 for page_text in (text,vit_text,gdem_text,ufce_text):
     assert 'class="in-brief"' in page_text and 'class="related-research"' in page_text, "Article summary or related links missing"
 assert (SITE/"llms.txt").is_file(), "llms.txt missing"
+
+# Signal publication: preserve interactive HTML, figure resources and discovery metadata.
+signal_page=SITE/"articles/cross-service-signal/index.html"
+signal_text=signal_page.read_text(encoding="utf-8")
+assert (SITE/"assets/research-signal-og.png").stat().st_size>10000
+signal_head=signal_text.split("</head>",1)[0]
+assert SIGNAL in signal_head and 'rel="canonical"' in signal_head
+assert "index,follow,max-image-preview:large" in signal_head and "noindex" not in signal_head
+assert "summary_large_image" in signal_head and "research-signal-og.png" in signal_head
+signal_data=json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>',signal_head).group(1))
+assert signal_data["author"]["@id"]==PERSON and signal_data["author"]["name"]=="Aiden"
+assert signal_data["datePublished"]=="2026-12-06" and signal_data["dateModified"]>=signal_data["datePublished"]
+assert signal_data["url"]==SIGNAL and signal_data["position"]==1
+assert "src/csr/modules/adoption" in signal_text and "src/csr/modules/replication" in signal_text
+assert len(re.findall(r'<svg\b',signal_text))>=2 and 'type="range"' in signal_text
+assert all(word in signal_text for word in ("Pause","Replay","Shuffle","10.5%","40.1%"))
+for name in ("fig1_ladder","fig2_cohorts","fig3_transfer","fig4_controls","fig5_robustness","fig6_ceiling"):
+    assert (signal_page.parent/"figures"/(name+".png")).stat().st_size>10000
+assert not (set(re.findall(r'href="#([^"]+)"',signal_text))-set(re.findall(r'\bid="([^"]+)"',signal_text))), "Signal broken anchors"
 
 path=SITE/"sitemap.xml"
 if path.exists():
@@ -145,6 +165,7 @@ required={
     VIT:"articles/vision-transformers-facial-expression-recognition/index.html",
     GDEM:"articles/gdem-graph-distillation-reproduction/index.html",
     UFCE:"articles/verified-counterfactual-explanations-ufce-ff/index.html",
+    SIGNAL:"articles/cross-service-signal/index.html",
 }
 for url,relative in required.items():
     assert (SITE/relative).is_file(), f"Missing rendered page: {relative}"
@@ -152,11 +173,11 @@ for url,relative in required.items():
         item=ET.SubElement(root,tag("url"))
         ET.SubElement(item,tag("loc")).text=url
         entries[url.rstrip("/")]=[item]
-    if url in (ARTICLE,VIT,GDEM,UFCE):
+    if url in (ARTICLE,VIT,GDEM,UFCE,SIGNAL):
         item=entries[url.rstrip("/")][0]
         lastmod=item.find(tag("lastmod"))
         if lastmod is None: lastmod=ET.SubElement(item,tag("lastmod"))
-        lastmod.text=data["dateModified"] if url==ARTICLE else (vit_data["dateModified"] if url==VIT else (gdem_data["dateModified"] if url==GDEM else ufce_data["dateModified"]))
+        lastmod.text={ARTICLE:data,VIT:vit_data,GDEM:gdem_data,UFCE:ufce_data,SIGNAL:signal_data}[url]["dateModified"]
 
 for item in list(root.findall(tag("url"))):
     if item.findtext(tag("loc"),"").rstrip("/")==(BASE+"about").rstrip("/"): root.remove(item)
@@ -165,4 +186,4 @@ assert BASE+"about/" not in locs, "Moved About page must not be in the sitemap"
 assert len(locs)==len(set(url.rstrip("/") for url in locs)), "Duplicate URLs"
 assert all(urlparse(url).hostname=="anhnd3.github.io" for url in locs), "Wrong sitemap host"
 path.write_bytes(ET.tostring(root,encoding="utf-8",xml_declaration=True))
-print(f"SEO verified: {len(locs)} URLs; homepage, four articles, canonicals and social cards OK.")
+print(f"SEO verified: {len(locs)} URLs; homepage, five articles, canonicals and social cards OK.")

@@ -1,6 +1,6 @@
 ---
 title: "Research Notes"
-description: "Independent technical research in compact AI models, ranking, calibration and engineering evaluation."
+description: "Independent technical research in recommender systems, compact AI models, ranking, calibration and engineering evaluation."
 page-layout: full
 toc: false
 ---
@@ -14,6 +14,13 @@ toc: false
 ## Featured research
 
 <div class="publication-card">
+  <div class="meta">RECSYS SERIES 01 · RESEARCH DEC 2026 · PUBLISHED DEC 2026 · V1.0</div>
+  <h3><a href="articles/cross-service-signal/">Cross-Service Signal: Predicting First Adoption</a></h3>
+  <p>A pre-registered cross-domain recommendation study on public T-ECD data, with temporal validation, model comparisons and evidence limits.</p>
+  <a href="articles/cross-service-signal/">Open article →</a>
+</div>
+
+<div class="publication-card">
   <div class="meta">UPDATED 09 NOV 2026 · EXPLORATORY EMPIRICAL STUDY · V1.5</div>
   <h3><a href="articles/compact-domain-reranking/">Compact Models for Domain-Specific Reranking</a></h3>
   <p>An empirical study of two task-aligned raw Qwen3 rerankers against six historical fused/native configurations on a shared BM25F-derived K100. Full reranking theory, paired uncertainty, multi-label findings and preserved visual demonstrations.</p>
@@ -22,6 +29,6 @@ toc: false
 
 ## Research directions
 
-The current notes focus on model adaptation, semantic ranking, calibrated decisions, and the distinction between a promising benchmark number and evidence strong enough to inform engineering decisions.
+The current notes focus on recommender systems, model adaptation, semantic ranking, calibrated decisions, and the distinction between a promising benchmark number and evidence strong enough to inform engineering decisions.
 
 This is an independently maintained technical portfolio, not an open research lab. Questions and factual corrections are welcome through the [GitHub repository](https://github.com/anhnd3/research-portfolio).

@@ -6,6 +6,7 @@ All content is in English. Articles are long-form HTML with references (DOIs/arX
 
 ## Research articles
 
+- [Cross-Service Signal: Predicting First Adoption](https://anhnd3.github.io/research-portfolio/articles/cross-service-signal/): Part 1 of Cross-Service Recommendation: From Signal to Uplift. Public T-ECD benchmark, locked-test first-retail-order AP +10.5% relative (95% CI +6.4% to +15.2%); smaller effects on clickouts and inconclusive replication. Predictive association, not causal impact.
 - [Compact Models for Domain-Specific Reranking](https://anhnd3.github.io/research-portfolio/articles/compact-domain-reranking/): Fine-tuning Qwen3-Reranker-0.6B for a domain catalog. On 594 queries, Complete@5 rose from 78.11% (E5 + Laya) to 82.66%; query-grouped training beat pointwise BCE; multi-item queries remain the hard case.
 - [UFCE Revisited: Validity Before Recommendation](https://anhnd3.github.io/research-portfolio/articles/verified-counterfactual-explanations-ufce-ff/): Master's thesis (defended Sep 2026) on counterfactual explanations. Reproduces UFCE on five datasets, moves the validity check before candidate selection (UFCE-FF), and hands natural-language requests to a deterministic verifier.
 - [Reproducing GDEM: Accuracy Is Not Transfer](https://anhnd3.github.io/research-portfolio/articles/gdem-graph-distillation-reproduction/): Reproduction of Graph Distillation with Eigenbasis Matching (ICML 2024). Accuracy matched the paper within 0.34 pp on average across 17 comparisons; transfer to other GNN backbones was weaker.

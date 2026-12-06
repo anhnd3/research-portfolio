@@ -18,7 +18,7 @@ for page in sorted((SITE / "articles").glob("*/index.html")):
     match = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', text)
     assert match, f"{page}: missing JSON-LD"
     data = json.loads(match.group(1))
-    art = next(n for n in data["@graph"] if n.get("@type") == "Article") if "@graph" in data else data
+    art = next(n for n in data["@graph"] if n.get("@type") in ("Article", "ScholarlyArticle")) if "@graph" in data else data
     url = BASE + page.parent.relative_to(SITE).as_posix() + "/"
     entries.append({
         "url": url,
