@@ -127,7 +127,7 @@ signal_page=SITE/"articles/cross-service-signal/index.html"
 signal_text=signal_page.read_text(encoding="utf-8")
 # Signal must use the same portfolio masthead, hero, typography and reading rail.
 assert all(token in signal_text for token in ('class="site-header"', 'class="hero"', 'class="layout reading-layout"', 'class="site-footer"', 'class="back-to-top"', '--paper:#f5f2e9', '--dark:#15221d', 'DM Serif Display')), "Signal portfolio design contract missing"
-assert len(re.findall(r'<figure\b',signal_text))==14, "Signal figures lost"
+assert len(re.findall(r'<figure\b',signal_text))==16, "Signal figures lost"
 assert all(f'data-anim="{name}"' in signal_text for name in ('landmark','bootstrap','calendar','sources','tokens')), "Signal animation markup lost"
 assert (SITE/"assets/research-signal-og.png").stat().st_size>10000
 signal_head=signal_text.split("</head>",1)[0]
@@ -138,7 +138,7 @@ signal_data=json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?
 assert signal_data["author"]["@id"]==PERSON and signal_data["author"]["name"]=="Aiden"
 assert signal_data["datePublished"]=="2026-12-06" and signal_data["dateModified"]>=signal_data["datePublished"]
 assert signal_data["url"]==SIGNAL and signal_data["position"]==1
-assert signal_data["version"]=="1.2" and "This v1.2 publication" in signal_text and "Published v1.2" in signal_text
+assert signal_data["version"]=="1.3" and "This v1.3 publication" in signal_text and "Published v1.3" in signal_text
 assert "This v1.0 publication" not in signal_text and "Core results v1.0" in signal_text
 assert signal_text.count('aria-label="Contents"')==1, "Duplicated Signal contents"
 assert 'id="research-run-cost"' in signal_text and 'id="scores-to-recommendations"' in signal_text
@@ -152,7 +152,16 @@ assert len(re.findall(r'<svg\b',signal_text))>=2 and 'type="range"' in signal_te
 assert all(word in signal_text for word in ("Pause","Replay","Shuffle","10.5%","40.1%"))
 for name in ("fig1_ladder","fig2_cohorts","fig3_transfer","fig4_controls","fig5_robustness","fig6_ceiling"):
     assert (signal_page.parent/"figures"/(name+".png")).stat().st_size>10000
-assert (signal_page.parent/"figures"/"fig7_longlookback.svg").stat().st_size>5000 and "figures/fig7_longlookback.svg" in signal_text, "Signal fig7 SVG missing"
+for svg in ("fig7_longlookback","fig8_cohort_comparison","fig9_short_vs_long"):
+    assert (signal_page.parent/"figures"/(svg+".svg")).stat().st_size>5000 and f"figures/{svg}.svg" in signal_text, f"Signal {svg} SVG missing"
+assert 'class="tier t-conf"' in signal_text and 'class="tier t-desc"' in signal_text and 'class="tier t-prop"' in signal_text, "Signal tier badges missing"
+assert all(f'class="rd {c}"' in signal_text for c in ("rd-est","rd-inc","rd-pt","rd-below","rd-eq","rd-neg")), "Signal reading badges missing"
+assert all(label in signal_text for label in ("Effect ≥ MME established","Improvement, point ≥ MME","Improvement below MME","Practical equivalence","Inconclusive","Negative result")), "Signal registered reading labels missing"
+assert 'class="defbox" id="definitions"' in signal_text, "Signal definitions box missing"
+assert 'class="short-long" id="short-vs-long"' in signal_text and "<table" in signal_text.split('id="short-vs-long"',1)[1].split("</section>",1)[0], "Signal short-vs-long table missing"
+assert len(re.findall(r'<details class="appx"',signal_text))==10, "Signal appendix details changed"
+assert "practically negligible" not in signal_text, "Signal wording regression"
+assert all(f'id="{sid}"' in signal_text for sid in ("research-question","data-and-design","does-cross-service-help","who-benefits","short-history","robustness","implications-and-limitations","from-prediction-to-decision")), "Signal main section ids missing"
 assert not (set(re.findall(r'href="#([^"]+)"',signal_text))-set(re.findall(r'\bid="([^"]+)"',signal_text))), "Signal broken anchors"
 
 path=SITE/"sitemap.xml"

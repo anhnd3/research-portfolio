@@ -8,7 +8,7 @@ Research is organized by **when the work was conducted**, newest first. Publicat
 ## 2026
 
 <div class="publication-card">
-  <div class="meta">RECSYS SERIES 01 · RESEARCH DEC 2026 · PUBLISHED DEC 2026 · V1.2</div>
+  <div class="meta">RECSYS SERIES 01 · RESEARCH DEC 2026 · PUBLISHED DEC 2026 · V1.3</div>
   <h3><a href="articles/cross-service-signal/">Cross-Service Signal: Predicting First Adoption</a></h3>
   <p>A pre-registered cross-domain recommendation study on public T-ECD data, with temporal validation, model comparisons and evidence limits.</p>
   <a href="articles/cross-service-signal/">Open article →</a>
