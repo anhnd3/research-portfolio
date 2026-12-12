@@ -1,4 +1,4 @@
-name: Publish Quarto website
+name: Publish redirect stubs
 on:
   push:
     branches: [main]
@@ -15,22 +15,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      - name: Generate social preview
+      - uses: actions/checkout@v4
+      - name: Collect static files
         run: |
-          python -m pip install --disable-pip-version-check 'Pillow>=11,<13'
-          python scripts/generate_social_image.py
-      - name: Render site
-        run: quarto render
-      - name: Validate SEO metadata and sitemap
-        run: python scripts/verify_sitemap.py
-      - name: Build Atom feed
-        run: python scripts/build_discovery.py
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'README.md' ./ _site/
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
@@ -44,11 +34,5 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - name: Deploy
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Checkout (for IndexNow key)
-        uses: actions/checkout@v4
-      - name: Notify Bing and other IndexNow search engines
-        continue-on-error: true
-        run: python3 scripts/indexnow.py
